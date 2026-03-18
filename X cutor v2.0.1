@@ -1,0 +1,177 @@
+--// X cutor FULL HUB
+
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "Xcutor"
+
+-- Main Frame
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 520, 0, 420)
+frame.Position = UDim2.new(0.3, 0, 0.2, 0)
+frame.BackgroundColor3 = Color3.fromRGB(15,15,15)
+frame.Active = true
+frame.Draggable = true
+
+-- Top Bar
+local top = Instance.new("Frame", frame)
+top.Size = UDim2.new(1,0,0,35)
+top.BackgroundColor3 = Color3.fromRGB(25,25,25)
+
+local title = Instance.new("TextLabel", top)
+title.Size = UDim2.new(1,0,1,0)
+title.Text = "X cutor"
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+
+-- Tabs
+local tabBar = Instance.new("Frame", frame)
+tabBar.Size = UDim2.new(1,0,0,30)
+tabBar.Position = UDim2.new(0,0,0,35)
+tabBar.BackgroundColor3 = Color3.fromRGB(20,20,20)
+
+local execTab = Instance.new("TextButton", tabBar)
+execTab.Size = UDim2.new(0.5,0,1,0)
+execTab.Text = "Executor"
+execTab.BackgroundColor3 = Color3.fromRGB(30,30,30)
+execTab.TextColor3 = Color3.new(1,1,1)
+
+local scriptTab = Instance.new("TextButton", tabBar)
+scriptTab.Size = UDim2.new(0.5,0,1,0)
+scriptTab.Position = UDim2.new(0.5,0,0,0)
+scriptTab.Text = "Scripts"
+scriptTab.BackgroundColor3 = Color3.fromRGB(20,20,20)
+scriptTab.TextColor3 = Color3.new(1,1,1)
+
+-- Pages
+local executorPage = Instance.new("Frame", frame)
+executorPage.Size = UDim2.new(1,0,1,-65)
+executorPage.Position = UDim2.new(0,0,0,65)
+executorPage.BackgroundTransparency = 1
+
+local scriptPage = Instance.new("Frame", frame)
+scriptPage.Size = executorPage.Size
+scriptPage.Position = executorPage.Position
+scriptPage.BackgroundTransparency = 1
+scriptPage.Visible = false
+
+-- Tab Switching
+execTab.MouseButton1Click:Connect(function()
+    executorPage.Visible = true
+    scriptPage.Visible = false
+end)
+
+scriptTab.MouseButton1Click:Connect(function()
+    executorPage.Visible = false
+    scriptPage.Visible = true
+end)
+
+-- =========================
+-- EXECUTOR
+-- =========================
+local box = Instance.new("TextBox", executorPage)
+box.Size = UDim2.new(1,-20,0,200)
+box.Position = UDim2.new(0,10,0,10)
+box.MultiLine = true
+box.Text = "-- paste script here"
+box.BackgroundColor3 = Color3.fromRGB(20,20,20)
+box.TextColor3 = Color3.new(1,1,1)
+
+local exec = Instance.new("TextButton", executorPage)
+exec.Size = UDim2.new(0.3,0,0,35)
+exec.Position = UDim2.new(0.05,0,0,220)
+exec.Text = "Execute"
+exec.BackgroundColor3 = Color3.fromRGB(30,30,30)
+exec.TextColor3 = Color3.new(1,1,1)
+
+exec.MouseButton1Click:Connect(function()
+    pcall(function()
+        loadstring(box.Text)()
+    end)
+end)
+
+local clear = Instance.new("TextButton", executorPage)
+clear.Size = UDim2.new(0.3,0,0,35)
+clear.Position = UDim2.new(0.35,0,0,220)
+clear.Text = "Clear"
+clear.BackgroundColor3 = Color3.fromRGB(30,30,30)
+clear.TextColor3 = Color3.new(1,1,1)
+
+clear.MouseButton1Click:Connect(function()
+    box.Text = ""
+end)
+
+local execURL = Instance.new("TextButton", executorPage)
+execURL.Size = UDim2.new(0.3,0,0,35)
+execURL.Position = UDim2.new(0.65,0,0,220)
+execURL.Text = "Execute URL"
+execURL.BackgroundColor3 = Color3.fromRGB(30,30,30)
+execURL.TextColor3 = Color3.new(1,1,1)
+
+execURL.MouseButton1Click:Connect(function()
+    pcall(function()
+        loadstring(game:HttpGet(box.Text))()
+    end)
+end)
+
+-- =========================
+-- SCRIPT HUB
+-- =========================
+
+-- Search
+local searchBox = Instance.new("TextBox", scriptPage)
+searchBox.Size = UDim2.new(1,-20,0,30)
+searchBox.Position = UDim2.new(0,10,0,10)
+searchBox.PlaceholderText = "Search scripts..."
+searchBox.BackgroundColor3 = Color3.fromRGB(20,20,20)
+searchBox.TextColor3 = Color3.new(1,1,1)
+
+-- Scroll list
+local scroll = Instance.new("ScrollingFrame", scriptPage)
+scroll.Size = UDim2.new(1,-20,1,-60)
+scroll.Position = UDim2.new(0,10,0,50)
+scroll.BackgroundColor3 = Color3.fromRGB(15,15,15)
+scroll.ScrollBarThickness = 4
+
+local layout = Instance.new("UIListLayout", scroll)
+layout.Padding = UDim.new(0,5)
+
+-- Scripts
+local scripts = {
+    {Name="Infinite Yield", URL="https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"},
+    {Name="Nameless Admin", URL="https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source"},
+    {Name="Dex Explorer", URL="https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"},
+    {Name="Kiaciahook", URL="https://raw.githubusercontent.com/kiaciahook/kiaciahook/main/source"},
+    {Name="Solix Hub", URL="https://raw.githubusercontent.com/SolixHub/Solix/main/source"},
+    {Name="Sigma Saken", URL="https://raw.githubusercontent.com/sigma-hub/sigma/main/script"},
+    {Name="Thanh Hub", URL="https://raw.githubusercontent.com/thanhhub/main/script"}
+}
+
+-- Update list
+local function updateList()
+    for _,v in pairs(scroll:GetChildren()) do
+        if v:IsA("TextButton") then
+            v:Destroy()
+        end
+    end
+
+    for _,script in pairs(scripts) do
+        if searchBox.Text == "" or script.Name:lower():find(searchBox.Text:lower()) then
+            local btn = Instance.new("TextButton", scroll)
+            btn.Size = UDim2.new(1,0,0,35)
+            btn.Text = script.Name
+            btn.BackgroundColor3 = Color3.fromRGB(30,30,30)
+            btn.TextColor3 = Color3.new(1,1,1)
+
+            btn.MouseButton1Click:Connect(function()
+                pcall(function()
+                    loadstring(game:HttpGet(script.URL))()
+                end)
+            end)
+        end
+    end
+
+    task.wait()
+    scroll.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y + 10)
+end
+
+searchBox:GetPropertyChangedSignal("Text"):Connect(updateList)
+updateList()
